@@ -1,0 +1,85 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// PRISMA SCHEMA — Trading Signal Platform
+// ─────────────────────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Signal ──────────────────────────────────────────────────────────────────
+model Signal {
+  id           String       @id @default(cuid())
+  symbol       String
+  timeframe    String
+  signalType   SignalType
+  entryPrice   Float
+  stopLoss     Float
+  takeProfit   Float
+  confidence   Int          @default(0)   // 0–100
+  status       SignalStatus @default(active)
+  pnl          Float?                     // realised profit/loss in price units
+  rr           Float?                     // actual R achieved on close
+  closedPrice  Float?
+  closedAt     DateTime?
+  notes        String?
+  source       String       @default("tradingview")
+  metadata     Json?                      // raw webhook payload extras
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([symbol])
+  @@index([signalType])
+  @@index([status])
+  @@index([createdAt])
+  @@map("signals")
+}
+
+// ─── Webhook Log ─────────────────────────────────────────────────────────────
+model WebhookLog {
+  id        String   @id @default(cuid())
+  payload   Json
+  ip        String?
+  processed Boolean  @default(false)
+  error     String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("webhook_logs")
+}
+
+// ─── Backtest Snapshot ───────────────────────────────────────────────────────
+model BacktestSnapshot {
+  id          String   @id @default(cuid())
+  symbol      String
+  timeframe   String
+  totalTrades Int
+  wins        Int
+  losses      Int
+  winrate     Float
+  avgRR       Float
+  maxDrawdown Float
+  netPnl      Float
+  startDate   DateTime
+  endDate     DateTime
+  createdAt   DateTime @default(now())
+
+  @@map("backtest_snapshots")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+enum SignalType {
+  BUY
+  SELL
+}
+
+enum SignalStatus {
+  active
+  win
+  loss
+  cancelled
+}

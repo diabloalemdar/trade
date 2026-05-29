@@ -1,0 +1,230 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --s0      : #06070D;
+  --s1      : #0B0D18;
+  --s2      : #101322;
+  --s3      : #161A2E;
+  --s4      : #1E2440;
+  --s5      : #263059;
+  --amber   : #F59E0B;
+  --amber-g : #FCD34D;
+  --bull    : #10B981;
+  --bull-t  : #34D399;
+  --bear    : #EF4444;
+  --bear-t  : #F87171;
+  --ink     : #E2E8F8;
+  --ink-m   : #8892AA;
+  --ink-f   : #3D4A6B;
+  --cyan    : #06B6D4;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--s1); }
+::-webkit-scrollbar-thumb { background: var(--s4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--s5); }
+
+/* ── Grid texture overlay ──────────────────────────────────────────────────── */
+.grid-bg {
+  background-image   : linear-gradient(rgba(30,36,64,0.35) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(30,36,64,0.35) 1px, transparent 1px);
+  background-size    : 32px 32px;
+}
+
+/* ── Ambient glow header ───────────────────────────────────────────────────── */
+.amber-glow-bg {
+  background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(245,158,11,0.07) 0%, transparent 70%);
+}
+
+/* ── Panel / Card ──────────────────────────────────────────────────────────── */
+.panel {
+  background   : var(--s2);
+  border       : 1px solid var(--s4);
+  border-radius: 2px;
+  position     : relative;
+  overflow     : hidden;
+  box-shadow   : 0 4px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.03);
+  transition   : border-color 0.2s;
+}
+.panel::before {
+  content   : '';
+  position  : absolute;
+  top: 0; left: 0; right: 0;
+  height    : 1px;
+  background: linear-gradient(90deg, transparent, rgba(245,158,11,0.25), transparent);
+}
+.panel:hover { border-color: var(--s5); }
+.panel-amber { border-color: rgba(245,158,11,0.25) !important; }
+.panel-amber::before { background: linear-gradient(90deg, transparent, rgba(245,158,11,0.5), transparent); }
+
+/* ── Stat value ────────────────────────────────────────────────────────────── */
+.stat-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+/* ── Badges ────────────────────────────────────────────────────────────────── */
+.badge {
+  display     : inline-flex;
+  align-items : center;
+  gap         : 4px;
+  padding     : 2px 7px;
+  border-radius: 2px;
+  font-family : 'Space Mono', monospace;
+  font-size   : 0.65rem;
+  font-weight : 700;
+  letter-spacing: 0.06em;
+  white-space : nowrap;
+}
+.badge-buy       { background: rgba(16,185,129,0.12); color: #34D399; border: 1px solid rgba(16,185,129,0.25); }
+.badge-sell      { background: rgba(239,68,68,0.12);  color: #F87171; border: 1px solid rgba(239,68,68,0.25); }
+.badge-active    { background: rgba(245,158,11,0.12); color: #FCD34D; border: 1px solid rgba(245,158,11,0.25); }
+.badge-win       { background: rgba(16,185,129,0.12); color: #34D399; border: 1px solid rgba(16,185,129,0.2); }
+.badge-loss      { background: rgba(239,68,68,0.12);  color: #F87171; border: 1px solid rgba(239,68,68,0.2); }
+.badge-cancelled { background: rgba(61,74,107,0.3);   color: #8892AA; border: 1px solid rgba(61,74,107,0.5); }
+
+/* ── Table ─────────────────────────────────────────────────────────────────── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead tr {
+  border-bottom: 1px solid var(--s4);
+  background   : rgba(6,7,13,0.6);
+}
+.data-table th {
+  padding      : 10px 14px;
+  text-align   : left;
+  font-family  : 'Space Mono', monospace;
+  font-size    : 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color        : var(--ink-f);
+  white-space  : nowrap;
+}
+.data-table td {
+  padding      : 11px 14px;
+  font-size    : 0.8125rem;
+  border-bottom: 1px solid rgba(30,36,64,0.6);
+  vertical-align: middle;
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr {
+  transition: background 0.12s;
+}
+.data-table tbody tr:hover td { background: rgba(38,48,89,0.3); }
+
+/* ── Sidebar nav ───────────────────────────────────────────────────────────── */
+.nav-link {
+  display      : flex;
+  align-items  : center;
+  gap          : 10px;
+  padding      : 9px 12px;
+  border-radius: 2px;
+  color        : var(--ink-m);
+  font-size    : 0.8125rem;
+  font-weight  : 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition   : all 0.15s;
+  position     : relative;
+  cursor       : pointer;
+}
+.nav-link:hover  { color: var(--ink); background: rgba(38,48,89,0.4); }
+.nav-link.active {
+  color      : var(--amber);
+  background : rgba(245,158,11,0.08);
+  border-left: 2px solid var(--amber);
+  padding-left: 10px;
+}
+.nav-link.active svg { color: var(--amber); }
+
+/* ── Confidence bar ────────────────────────────────────────────────────────── */
+.conf-track { height: 3px; background: var(--s4); border-radius: 2px; overflow: hidden; }
+.conf-fill  { height: 100%; border-radius: 2px; transition: width 0.5s ease; }
+
+/* ── Live dot ──────────────────────────────────────────────────────────────── */
+.live-dot {
+  width : 6px; height: 6px; border-radius: 50%;
+  background: var(--bull);
+  box-shadow: 0 0 6px rgba(16,185,129,0.7);
+  animation : pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot { 0%,100%{ opacity:1; transform:scale(1) } 50%{ opacity:0.4; transform:scale(0.6) } }
+
+/* ── Input ─────────────────────────────────────────────────────────────────── */
+.field {
+  background   : var(--s1);
+  border       : 1px solid var(--s4);
+  border-radius: 2px;
+  color        : var(--ink);
+  font-family  : 'Space Mono', monospace;
+  font-size    : 0.8125rem;
+  padding      : 7px 12px;
+  outline      : none;
+  width        : 100%;
+  transition   : border-color 0.15s;
+}
+.field:focus { border-color: rgba(245,158,11,0.5); }
+.field::placeholder { color: var(--ink-f); }
+
+/* ── Button ────────────────────────────────────────────────────────────────── */
+.btn {
+  display     : inline-flex;
+  align-items : center;
+  gap         : 6px;
+  padding     : 7px 16px;
+  border-radius: 2px;
+  font-family : 'Barlow', sans-serif;
+  font-weight : 600;
+  font-size   : 0.8125rem;
+  letter-spacing: 0.04em;
+  cursor      : pointer;
+  transition  : all 0.15s;
+  border      : 1px solid transparent;
+}
+.btn-amber {
+  background: rgba(245,158,11,0.12);
+  color     : var(--amber-g);
+  border-color: rgba(245,158,11,0.3);
+}
+.btn-amber:hover { background: rgba(245,158,11,0.2); box-shadow: 0 0 16px rgba(245,158,11,0.15); }
+.btn-ghost {
+  background: transparent;
+  color     : var(--ink-m);
+  border-color: var(--s4);
+}
+.btn-ghost:hover { color: var(--ink); background: var(--s3); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Skeleton ──────────────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--s3) 25%, var(--s4) 50%, var(--s3) 75%);
+  background-size: 200% 100%;
+  animation : shimmer 1.5s ease-in-out infinite;
+  border-radius: 2px;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ── Section label ─────────────────────────────────────────────────────────── */
+.section-label {
+  font-family  : 'Space Mono', monospace;
+  font-size    : 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color        : var(--ink-f);
+}
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes slideUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+.anim-slide { animation: slideUp 0.35s cubic-bezier(0.16,1,0.3,1) forwards; }
+.anim-fade  { animation: fadeIn  0.25s ease forwards; }
